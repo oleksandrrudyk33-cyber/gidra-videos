@@ -6,7 +6,7 @@
 Звук: додайте подію "swish"/"card" на T_CUT - dur/2."""
 import math
 import skia
-from .gfx import W, H, P, INK, clamp, smooth
+from .gfx import W, H, P, clamp, smooth
 
 
 def progress(t, t_cut, dur=0.5):

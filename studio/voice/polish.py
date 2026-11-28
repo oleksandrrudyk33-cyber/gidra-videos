@@ -40,7 +40,18 @@ def frames_rms(x):
     return np.sqrt(np.mean(x[:n * HOP].reshape(n, HOP) ** 2, axis=1) + 1e-12)
 
 
+def ensure_raw(id_):
+    """старий епізод (tts/<id>.* без tts/raw): переносимо сирі файли в tts/raw один раз"""
+    import shutil
+    os.makedirs("tts/raw", exist_ok=True)
+    for ext in ("wav", "json", "mp3"):
+        src, dst = f"tts/{id_}.{ext}", f"tts/raw/{id_}.{ext}"
+        if not os.path.exists(dst) and os.path.exists(src):
+            shutil.copy(src, dst)
+
+
 def polish(id_):
+    ensure_raw(id_)
     raw = f"tts/raw/{id_}.wav"
     x = read(raw, FILTER)
     r = frames_rms(x)

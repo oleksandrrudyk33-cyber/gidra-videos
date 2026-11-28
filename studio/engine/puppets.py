@@ -5,7 +5,7 @@ human(cv, who, x, y, s, st, t) / cat(cv, x, y, s, st, t) — ті самі кл�
   lid >= 0.95 у кота — заплющені очі (сон)."""
 import math
 import skia
-from .gfx import P, fo, oval, rrect, poly, limb, INK, SKIN, clamp
+from .gfx import P, fo, oval, rrect, poly, limb, INK, SKIN
 
 def draw_mouth(cv, mx, my, m, wd=0.2, rd=0.0, smile=6, scale=1.0):
     """Рот за віземою. m < 0.07 — стулений (з посмішкою smile); інакше овал, ширина й округлість

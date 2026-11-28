@@ -2,7 +2,7 @@
 Покращення: службові слова (й, і, в, у, з, із, на, до, а, та, не, що, як...) не висять у кінці фрази,
 а йдуть разом із наступним словом; ключові слова підсвічуються автоматично (числа, довгі слова),
 якщо епізод не дав свого KEYW; кожен фрагмент тримається щонайменше 0.28 с."""
-from .gfx import P, rrect, text, tw, FONT_BLACK, FONT_XB, clamp, smooth
+from .gfx import P, rrect, text, tw, FONT_XB, clamp, smooth
 
 FUNC = {"й", "і", "в", "у", "з", "із", "зі", "на", "до", "а", "та", "не", "що", "як", "ні", "це", "же", "ж", "би", "б",
         "по", "від", "під", "за", "ми", "ти", "я", "він", "вона", "аж", "чи", "о", "ой", "ну", "то", "так"}
@@ -24,10 +24,11 @@ def chunks(line, min_dur=0.28, max_chars=15):
         if nxt:
             a, b = bare(ws[i]["w"]), bare(nxt["w"])
             ends = ws[i]["w"].rstrip()[-1:] in ".!?…"
-            if not ends and (a in FUNC or len(a) <= 3 or len(b) <= 2) and len(a) + len(b) <= max_chars:
+            if not ends and (a in FUNC or ((len(a) <= 3 or len(b) <= 2) and b not in FUNC)) and len(a) + len(b) <= max_chars:
                 grp.append(nxt)
         # службове слово в кінці групи -> тягнемо ще одне
-        if len(grp) == 2 and bare(grp[-1]["w"]) in FUNC and i + 2 < len(ws) and len(bare(ws[i + 2]["w"])) <= 9:
+        if (len(grp) == 2 and bare(grp[-1]["w"]) in FUNC and i + 2 < len(ws)
+                and (len(bare(ws[i + 2]["w"])) <= 9 or all(bare(g["w"]) in FUNC for g in grp))):
             grp.append(ws[i + 2])
         out.append(grp)
         i += len(grp)

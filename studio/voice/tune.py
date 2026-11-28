@@ -8,7 +8,8 @@
     тож tune не «лікує» те, що на слух правильне;
   * варіант, після якого голос каже «м'який знак»/«наголос», отримує 0 балів і ніколи не вибирається;
   * наголос ставиться лише безпечно (stress.mark_safe): не на ї, не перед хвостом «-ть/-ць»;
-  * нові варіанти: повільніший темп репліки (−6 %), кома після початкової частки «А/І/Ну/То»
+  * нові варіанти: повільніший темп репліки (−6 %), кома після початкової частки «А/І/Ну/То»,
+    кома перед «злиплим» словом («як я з мисками» -> «як я, з мисками»)
     (Whisper і слухач чули «акін», «адешторт», «ацрл»), наголос на сусідньому слові;
   * при рівних балах перевага варіанту з меншою кількістю змін (менше знаків наголосу)."""
 import asyncio, json, os, re, subprocess, sys
@@ -64,6 +65,10 @@ def variants(text, bad, rate):
     out.append((allm, rate, len(bad)))
     out.append((text, slower(rate), 1))                  # повільніше
     out.append((allm, slower(rate), len(bad) + 1))
+    for w in bad:                                       # мікропауза перед словом, яке «злиплося» з коротким сусідом
+        cm = re.sub(rf"(?i)(?<![,.!?…—])\s+({W}{re.escape(w)}{WE})", r", \1", text, count=1)
+        if cm != text:
+            out.append((cm, rate, 1))
     c = re.sub(r"(^|[.!?…]\s+)(А|І|Ну|То|Ой|Так)\s+(?=[А-ЯІЇЄҐа-яіїєґ])", r"\1\2, ", text)
     if c != text:
         out.append((c, rate, 1))                           # кома після частки
@@ -76,6 +81,9 @@ def variants(text, bad, rate):
     return res
 
 
+RAW = "tts/raw" if os.path.isdir("tts/raw") else "tts"     # сумісність зі старими епізодами (без tts/raw)
+
+
 async def main():
     ids = sys.argv[1:]
     os.makedirs("tts/tune", exist_ok=True)
@@ -84,7 +92,7 @@ async def main():
         if ids and L["id"] not in ids:
             continue
         v = dict(VOICES[L["sp"]]); v.update({k: L[k] for k in ("rate", "pitch", "voice") if k in L})
-        cur = f"tts/raw/{L['id']}.wav"
+        cur = f"{RAW}/{L['id']}.wav"
         hyp = wu.transcribe(cur)
         s0 = asr_metrics.score(L["text"], hyp)
         if s0 >= 0.999:
@@ -112,10 +120,10 @@ async def main():
         line = f"{L['id']} {s0:.2f} -> {best[0]:.2f}"
         if best[4]:
             base, words = best[4]
-            os.replace(base + ".mp3", f"tts/raw/{L['id']}.mp3")
-            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"tts/raw/{L['id']}.mp3", "-ar", "48000", "-ac", "1",
-                            f"tts/raw/{L['id']}.wav"], check=True)
-            json.dump(words, open(f"tts/raw/{L['id']}.json", "w"), ensure_ascii=False)
+            os.replace(base + ".mp3", f"{RAW}/{L['id']}.mp3")
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{RAW}/{L['id']}.mp3", "-ar", "48000", "-ac", "1",
+                            f"{RAW}/{L['id']}.wav"], check=True)
+            json.dump(words, open(f"{RAW}/{L['id']}.json", "w"), ensure_ascii=False)
             line += f" | say={best[2]!r}" + (f" rate={best[3]!r}" if best[3] != v["rate"] else "")
         else:
             line += " | без змін"
