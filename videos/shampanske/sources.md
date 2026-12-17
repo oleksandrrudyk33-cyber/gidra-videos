@@ -1,0 +1,8 @@
+# Джерела: «Шампанське — звідки бульбашки і чому корок вилітає»
+
+- Тиск у пляшці близько 5 бар; ≈11,5 г CO₂ на літр; близько мільйона бульбашок у келиху на 100 мл; бульбашки зароджуються в целюлозних волокнах на стінці келиха; газ при відкриванні охолоджується на 80–85 °C — Physics World, «Six secrets of champagne» (Ж. Ліже-Белер): https://physicsworld.com/a/six-secrets-of-champagne/
+- Струмінь газу з горлечка майже вдвічі швидший за звук (диск Маха), до −90 °C, синій або сірий «димок» залежно від температури пляшки (20 / 30 °C) — G. Liger-Belair, D. Cordier, R. Georges, Science Advances, 20.09.2019: https://www.sciencenews.org/article/co2-champagne-bottles-shock-waves-mach-disk ; https://www.decanter.com/wine-news/champagne-cork-popping-study-426794/ ; стаття: https://pmc.ncbi.nlm.nih.gov/articles/PMC6754238
+- Корок зі збовтаної пляшки ≈40 км/год — Ф. Бальк (Технічний університет Клаусталя), Decanter, 23.12.2008: https://www.decanter.com/wine-news/german-scientist-logs-champagne-cork-speed-75173
+- Крістофер Меррет, 1662, Королівське товариство: цукор і меляса дають друге бродіння, вино стає «жвавим та іскристим»; Дом Періньйон не винайшов бульбашки, а намагався їх позбутися; англійське скло з печей на кам'яному вугіллі (указ Якова I, 1615) витримувало тиск — The Conversation (2023): https://theconversation.com/champagne-is-deeply-french-but-the-english-invented-the-bubbles-208569 ; https://en.wikipedia.org/wiki/Christopher_Merret
+- Друге бродіння в пляшці (дріжджі + цукор → CO₂ + спирт) — загальний опис класичного методу; там само.
+- Шина легкового авто ≈2,2–2,5 бар — загальновідома норма; порівняння «удвічі більший» округлене.
